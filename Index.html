@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Segment Event Laboratory</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      color: var(--text-main);
+    }
+
+    p.subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      background: #fafafa;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background-color: #64748b;
+    }
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+
+    .btn-success {
+      background-color: #16a34a;
+    }
+    .btn-success:hover {
+      background-color: #15803d;
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      padding: 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+
+  <!-- Segment Snippet -->
+<script>
+  !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="bihZLDJ8NB3pemaPPK3FAU9oFKMHbUuM";;analytics.SNIPPET_VERSION="5.2.0";
+  analytics.load("bihZLDJ8NB3pemaPPK3FAU9oFKMHbUuM");
+  analytics.page();
+  }}();
+</script>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Segment Event Interactive Playground</h1>
+      <p class="subtitle">Interact with forms, search bars, and commerce tools to trigger multi-type telemetry events in real time.</p>
+    </header>
+
+    <div class="grid">
+      
+      <!-- 1. USER IDENTIFICATION & LEAD FORM -->
+      <div class="card">
+        <h2>1. User Lead Form (`identify` + `track`)</h2>
+        <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" value="Sarah Connor" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" value="sarah.c@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" value="Cyberdyne Systems">
+          </div>
+          <div class="form-group">
+            <label for="role">Job Role</label>
+            <select id="role">
+              <option value="Engineer">Engineer</option>
+              <option value="Product Manager">Product Manager</option>
+              <option value="Solutions Architect" selected>Solutions Architect</option>
+              <option value="Executive">Executive</option>
+            </select>
+          </div>
+          <button type="submit">Submit Lead & Identify User</button>
+        </form>
+        <div id="leadToast" class="status-toast"></div>
+      </div>
+
+      <!-- 2. INTERACTIVE SEARCH & FILTER -->
+      <div class="card">
+        <h2>2. Dynamic Search & Search Events</h2>
+        <p style="font-size: 13px; color: var(--text-muted);">Type a term below and press Enter or click Search to fire search tracking.</p>
+        <div class="form-group">
+          <label for="searchInput">Search Knowledge Base</label>
+          <input type="text" id="searchInput" placeholder="e.g., A2P 10DLC, Voice Webhooks, SIP Trunking..." onkeydown="handleSearchKey(event)">
+        </div>
+        <div class="button-group">
+          <button type="button" onclick="executeSearch()">Execute Search</button>
+        </div>
+        <div id="searchToast" class="status-toast"></div>
+      </div>
+
+      <!-- 3. E-COMMERCE ITEM SELECTOR & CHECKOUT -->
+      <div class="card">
+        <h2>3. Commerce Flow (`track` + `group`)</h2>
+        <div class="form-group">
+          <label for="productSelect">Select a Plan / Product</label>
+          <select id="productSelect" onchange="trackProductSelection()">
+            <option value="SKU-VOICE-PRO" data-price="49.00">Twilio Voice Pro Pack (\$49/mo)</option>
+            <option value="SKU-MSG-SCALE" data-price="199.00">Programmable SMS Scale (\$199/mo)</option>
+            <option value="SKU-ENT-SUITE" data-price="999.00">Enterprise Unified Suite (\$999/mo)</option>
+          </select>
+        </div>
+        <div class="button-group">
+          <button type="button" class="btn-success" onclick="completeCheckout()">Simulate Purchase (`Order Completed`)</button>
+          <button type="button" class="btn-secondary" onclick="associateAccount()">Associate Company (`group` call)</button>
+        </div>
+        <div id="commerceToast" class="status-toast"></div>
+      </div>
+
+      <!-- 4. CUSTOM PAYLOAD SENDER -->
+      <div class="card">
+        <h2>4. Send Custom Telemetry Event</h2>
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" value="Feature Toggled">
+        </div>
+        <div class="form-group">
+          <label for="eventProperties">JSON Properties Payload</label>
+          <textarea id="eventProperties" rows="4">{
+  "feature_name": "beta_voice_analytics",
+  "enabled": true,
+  "source_component": "settings_panel"
+}</textarea>
+        </div>
+        <button type="button" onclick="sendCustomEvent()">Fire Custom Track Event</button>
+        <div id="customToast" class="status-toast"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Utility function for UI notifications
+    function showToast(id, message) {
+      const el = document.getElementById(id);
+      el.innerText = message;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    // 1. Lead Form Handler
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const company = document.getElementById('company').value;
+      const role = document.getElementById('role').value;
+
+      // Generates a mock User ID
+      const userId = 'usr_' + btoa(email).substring(0, 10);
+
+      // Call 1: Identify
+      analytics.identify(userId, {
+        name: name,
+        email: email,
+        company_name: company,
+        job_title: role,
+        signup_date: new Date().toISOString()
+      });
+
+      // Call 2: Track
+      analytics.track("Lead Form Submitted", {
+        form_id: "lead_generation_v1",
+        user_role: role,
+        company_name: company
+      });
+
+      showToast('leadToast', `Sent: identify("${userId}") & track("Lead Form Submitted")`);
+    }
+
+    // 2. Search Handlers
+    function handleSearchKey(e) {
+      if (e.key === 'Enter') {
+        executeSearch();
+      }
+    }
+
+    function executeSearch() {
+      const query = document.getElementById('searchInput').value;
+      if (!query) return;
+
+      analytics.track("Products Searched", {
+        query: query,
+        search_category: "documentation",
+        results_count: Math.floor(Math.random() * 20) + 1
+      });
+
+      showToast('searchToast', `Sent: track("Products Searched", { query: "${query}" })`);
+    }
+
+    // 3. Commerce Handlers
+    function trackProductSelection() {
+      const select = document.getElementById('productSelect');
+      const selectedOption = select.options[select.selectedIndex];
+      const sku = select.value;
+      const price = parseFloat(selectedOption.getAttribute('data-price'));
+      const productName = selectedOption.text;
+
+      analytics.track("Product Viewed", {
+        sku: sku,
+        name: productName,
+        price: price,
+        currency: "USD"
+      });
+
+      showToast('commerceToast', `Sent: track("Product Viewed", { sku: "${sku}" })`);
+    }
+
+    function completeCheckout() {
+      const select = document.getElementById('productSelect');
+      const selectedOption = select.options[select.selectedIndex];
+      const sku = select.value;
+      const price = parseFloat(selectedOption.getAttribute('data-price'));
+      const productName = selectedOption.text;
+
+      analytics.track("Order Completed", {
+        checkout_id: "chk_" + Math.floor(Math.random() * 1000000),
+        total: price,
+        currency: "USD",
+        products: [
+          {
+            product_id: sku,
+            name: productName,
+            price: price,
+            quantity: 1
+          }
+        ]
+      });
+
+      showToast('commerceToast', `Sent: track("Order Completed") for $${price}!`);
+    }
+
+    function associateAccount() {
+      const company = document.getElementById('company').value || "Cyberdyne Systems";
+      const groupId = "grp_" + company.toLowerCase().replace(/\s+/g, '_');
+
+      analytics.group(groupId, {
+        name: company,
+        industry: "Telecommunications & Software",
+        plan_tier: "Enterprise"
+      });
+
+      showToast('commerceToast', `Sent: group("${groupId}") for company "${company}"`);
+    }
+
+    // 4. Custom Event Payload Handler
+    function sendCustomEvent() {
+      const eventName = document.getElementById('eventName').value;
+      const rawJson = document.getElementById('eventProperties').value;
+
+      try {
+        const payload = JSON.parse(rawJson);
+        analytics.track(eventName, payload);
+        showToast('customToast', `Sent custom track event: "${eventName}"`);
+      } catch (err) {
+        alert("Invalid JSON format in the properties text area. Please check your syntax.");
+      }
+    }
+  </script>
+
+</body>
+</html>
